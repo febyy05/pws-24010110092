@@ -20,6 +20,8 @@ class ProvinceSeeder extends Seeder
         Province::create([
             'code' => 'NTT', 'name' => 'Nusa Tenggara Timur'
         ]);
+        //NIM 24010110092 -> 92 mod 38 = 16 -> nomor 17 -> Bali
+        Province::create(['code' => 'BALI', 'name' => 'Bali']);
        
     }
 }
