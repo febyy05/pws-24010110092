@@ -6,7 +6,9 @@
 Nomor provinsi = (dua digit terakhir NIM mod 38) + 1
 24010110092, 2 digit dibelakang = 92 (perhitungan 38x2 = 76, 92-76 = 16 +1 = 17-> Bali) 
 
-## Endpoint (prefix /api, header Accept: application/json)
+
+## Daftar Endpoint
+Semua URL diawali `/api` dan dikirim dengan header `Accept: application/json`.
 
 ### City
 | Method | URL | Keterangan |
