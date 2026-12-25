@@ -26,13 +26,12 @@ class CityController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-   public function store(CityRequest $request)
+    public function store(CityRequest $request)
     {
         $city = City::create($request->validated());
         return new CityResource($city);
     }
 
-    
     /**
      * Display the specified resource.
      */
@@ -59,5 +58,16 @@ class CityController extends Controller
         abort_if($city->districts()->exists(), 409, 'City still has districts.');
         $city->delete();
         return response()->noContent();
+    }
+
+    /**
+     * Pulihkan kota yang sudah dihapus (khusus admin).
+     */
+    public function restore(int $id)
+    {
+        $city = City::onlyTrashed()->findOrFail($id);
+        abort_if(! Province::whereKey($city->province_id)->exists(), 409, 'Province is deleted.');
+        $city->restore();
+        return new CityResource($city);
     }
 }
