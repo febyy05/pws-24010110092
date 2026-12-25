@@ -30,8 +30,31 @@ Semua URL diawali `/api` dan dikirim dengan header `Accept: application/json`.
 | PUT/PATCH | /districts/{district} | Ubah kecamatan |
 | DELETE | /districts/{district} | Hapus kecamatan |
 
+
+
 ## Menjalankan
     composer install
     cp .env.example .env && php artisan key:generate
     php artisan migrate:fresh --seed
     php artisan serve
+
+
+# Tugas 3 - JWT dan Hak Akses
+
+## Hak Akses
+| Endpoint | Tanpa token | user | operator | admin |
+|---|---|---|---|---|
+| GET provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE /api/provinces | 401 | 403 | 403 | boleh |
+| POST, PUT, PATCH, DELETE /api/cities dan /api/districts | 401 | 403 | boleh | boleh |
+| POST restore cities dan districts | 401 | 403 | 403 | boleh |
+
+## Contoh Restore Berhasil (200)
+```json
+TEMPEL_RESPONS_200_DI_SINI
+```
+
+## Contoh Restore Ditolak (409)
+```json
+{ "message": "Province is deleted." }
+```    
