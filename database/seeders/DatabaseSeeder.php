@@ -17,10 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-         $this->call([
-        ProvinceSeeder::class,
-        CitySeeder::class,
-        DistrictSeeder::class,
-    ]);
+        $this->call([
+    ProvinceSeeder::class,
+    CitySeeder::class,
+    DistrictSeeder::class,
+    UserSeeder::class,
+]);
     }
 }
