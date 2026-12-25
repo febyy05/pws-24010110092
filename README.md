@@ -51,7 +51,7 @@ Semua URL diawali `/api` dan dikirim dengan header `Accept: application/json`.
 
 ## Contoh Restore Berhasil (200)
 ```json
-TEMPEL_RESPONS_200_DI_SINI
+{"data":{"id":5,"province_id":1,"code":"99.99","name":"Kota Uji","created_at":"2026-12-25T02:32:00.000000Z","updated_at":"2026-12-25T03:13:43.000000Z"}}
 ```
 
 ## Contoh Restore Ditolak (409)
